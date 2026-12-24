@@ -18,6 +18,7 @@ public class MotorActivity extends Activity {
     private String foto = "";
     private String draftNama, draftPlat, draftKm, draftHari;
     private EditText nama, plat, km, kmHari;
+    private boolean muatUlang; // KM bisa berubah di halaman Update KM
 
     @Override
     protected void onCreate(Bundle b) {
@@ -30,6 +31,7 @@ public class MotorActivity extends Activity {
             draftPlat = b.getString("plat");
             draftKm = b.getString("km");
             draftHari = b.getString("hari");
+            muatUlang = b.getBoolean("muatUlang");
         } else if (id > 0) {
             JSONObject m = Data.find(Data.motors(this), id);
             if (m != null) foto = m.optString("foto");
@@ -46,6 +48,7 @@ public class MotorActivity extends Activity {
         b.putString("plat", draftPlat);
         b.putString("km", draftKm);
         b.putString("hari", draftHari);
+        b.putBoolean("muatUlang", muatUlang);
     }
 
     private void simpanDraft() {
@@ -59,6 +62,11 @@ public class MotorActivity extends Activity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (muatUlang) {
+            muatUlang = false;
+            draftNama = draftPlat = draftKm = draftHari = null;
+            nama = null;
+        }
         tampil();
     }
 
@@ -90,6 +98,10 @@ public class MotorActivity extends Activity {
         Ui.tombol(l, "Simpan Motor", v -> simpan());
 
         if (m == null) return;
+        Ui.warna(Ui.tombol(l, "Update KM / Touring", v -> {
+            muatUlang = true;
+            startActivity(new Intent(this, KmActivity.class).putExtra("motor", id));
+        }), Ui.BIRU);
         Ui.teks(l, "Perawatan", 20);
         for (int i = 0; i < Data.KEY.length; i++) {
             final int part = i;
@@ -104,10 +116,10 @@ public class MotorActivity extends Activity {
             Ui.tombol(l, Data.NAMA[i] + "\n" + info, v -> startActivity(
                     new Intent(this, PartActivity.class).putExtra("motor", id).putExtra("part", part)));
         }
-        Ui.tombol(l, "Hapus Motor", v -> new AlertDialog.Builder(this)
+        Ui.warna(Ui.tombol(l, "Hapus Motor", v -> new AlertDialog.Builder(this)
                 .setMessage("Hapus motor ini beserta semua alarmnya?")
                 .setPositiveButton("Hapus", (d, w) -> hapus())
-                .setNegativeButton("Batal", null).show());
+                .setNegativeButton("Batal", null).show()), Ui.MERAH);
     }
 
     private void simpan() {

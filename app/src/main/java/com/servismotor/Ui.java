@@ -9,6 +9,25 @@ import java.io.File;
 
 /** Pembuat tampilan sederhana. */
 final class Ui {
+    static final int BIRU = 0xFF1E40AF, UNGU = 0xFF7B1FA2, MERAH = 0xFFD32F2F;
+
+    static void warna(Button b, int w) {
+        b.setBackgroundTintList(android.content.res.ColorStateList.valueOf(w));
+        b.setTextColor(android.graphics.Color.WHITE);
+    }
+
+    /** Logo dengan garis gradasi biru, ungu, merah. */
+    static void kepala(LinearLayout l) {
+        ImageView logo = new ImageView(l.getContext());
+        logo.setImageResource(R.drawable.logo);
+        l.addView(logo, new LinearLayout.LayoutParams(-1, dp(l, 140)));
+        View garis = new View(l.getContext());
+        garis.setBackground(new android.graphics.drawable.GradientDrawable(
+                android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{BIRU, UNGU, MERAH}));
+        l.addView(garis, new LinearLayout.LayoutParams(-1, dp(l, 6)));
+    }
+
     static int dp(View v, int n) {
         return Math.round(n * v.getResources().getDisplayMetrics().density);
     }
@@ -39,6 +58,7 @@ final class Ui {
         b.setText(s);
         b.setAllCaps(false);
         b.setOnClickListener(klik);
+        warna(b, UNGU);
         l.addView(b);
         return b;
     }

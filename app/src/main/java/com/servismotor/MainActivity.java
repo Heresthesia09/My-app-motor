@@ -24,7 +24,9 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         LinearLayout l = Ui.layar(this);
-        Ui.tombol(l, "+ Tambah Motor", v -> startActivity(new Intent(this, MotorActivity.class)));
+        Ui.kepala(l);
+        Ui.warna(Ui.tombol(l, "+ Tambah Motor",
+                v -> startActivity(new Intent(this, MotorActivity.class))), Ui.BIRU);
         JSONArray a = Data.motors(this);
         if (a.length() == 0) Ui.teks(l, "Belum ada motor.", 16);
         for (int i = 0; i < a.length(); i++) {
