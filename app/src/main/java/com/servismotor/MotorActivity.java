@@ -102,6 +102,8 @@ public class MotorActivity extends Activity {
             muatUlang = true;
             startActivity(new Intent(this, KmActivity.class).putExtra("motor", id));
         }), Ui.BIRU);
+        Ui.warna(Ui.tombol(l, "Takaran Oli",
+                v -> startActivity(new Intent(this, OliActivity.class).putExtra("motor", id))), Ui.BIRU);
         Ui.teks(l, "Perawatan", 20);
         for (int i = 0; i < Data.KEY.length; i++) {
             final int part = i;

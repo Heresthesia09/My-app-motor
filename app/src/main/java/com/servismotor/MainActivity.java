@@ -27,6 +27,8 @@ public class MainActivity extends Activity {
         Ui.kepala(l);
         Ui.warna(Ui.tombol(l, "+ Tambah Motor",
                 v -> startActivity(new Intent(this, MotorActivity.class))), Ui.BIRU);
+        Ui.warna(Ui.tombol(l, "Torsi Baut & Mur",
+                v -> startActivity(new Intent(this, TorsiActivity.class))), Ui.MERAH);
         JSONArray a = Data.motors(this);
         if (a.length() == 0) Ui.teks(l, "Belum ada motor.", 16);
         for (int i = 0; i < a.length(); i++) {

@@ -19,6 +19,8 @@
         <activity android:name=".MotorActivity"/>
         <activity android:name=".PartActivity"/>
         <activity android:name=".KmActivity"/>
+        <activity android:name=".OliActivity"/>
+        <activity android:name=".TorsiActivity"/>
         <activity android:name=".AlarmActivity"
             android:showWhenLocked="true" android:turnScreenOn="true"
             android:excludeFromRecents="true"/>
